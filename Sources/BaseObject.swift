@@ -9,17 +9,17 @@ import Foundation
 
 let objectChangedEvent = "objectChangedEventEvent"
 
-public class BaseObject<ValueType, DataType>: BaseObjectListener {
+open class BaseObject<ValueType, DataType>: BaseObjectListener {
 
     private let queue = DispatchQueue(label: "base-object")
 
     let uuid = UUID.init().uuidString
-    var key = ""
+    public var key = ""
 
-    var value: ValueType?
-    var data: DataType?
+    public var value: ValueType?
+    public var data: DataType?
 
-    init(_ key: String, value: ValueType?, data: DataType? = nil) {
+    public init(_ key: String, value: ValueType?, data: DataType? = nil) {
         super.init()
         
         self.key = key
@@ -39,7 +39,7 @@ public class BaseObject<ValueType, DataType>: BaseObjectListener {
     }
     
     //MARK: Publics
-    func updateValue(_ newValue: ValueType?) {
+    public func updateValue(_ newValue: ValueType?) {
         queue.sync {
             value = newValue
 
@@ -63,7 +63,7 @@ public class BaseObject<ValueType, DataType>: BaseObjectListener {
         }
     }
 
-    func updateData(_ newData: DataType?) {
+    public func updateData(_ newData: DataType?) {
         queue.sync {
             data = newData
 
@@ -71,7 +71,7 @@ public class BaseObject<ValueType, DataType>: BaseObjectListener {
         }
     }
 
-    func updateValueData(_ newValue: ValueType?, data newData: DataType?) {
+    public func updateValueData(_ newValue: ValueType?, data newData: DataType?) {
         queue.sync {
             value = newValue
             data = newData
@@ -80,13 +80,13 @@ public class BaseObject<ValueType, DataType>: BaseObjectListener {
         }
     }
 
-    func notify() {
+    public func notify() {
         queue.sync {
             notifyNow()
         }
     }
 
-    func fire() {
+    public func fire() {
         queue.sync {
             fireNow()
         }

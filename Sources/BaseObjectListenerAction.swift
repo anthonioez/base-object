@@ -14,13 +14,13 @@ public class BaseObjectListenerAction {
     let actionWithValue:((Any?) -> ())?
     let ui: Bool
 
-    init(callback: @escaping (() -> ()), ui: Bool = false) {
+    public init(callback: @escaping (() -> ()), ui: Bool = false) {
         self.ui = ui
         self.action = callback
         self.actionWithValue = nil
     }
 
-    init(callback: @escaping ((Any?) -> ()), ui: Bool = false) {
+    public init(callback: @escaping ((Any?) -> ()), ui: Bool = false) {
         self.ui = ui
         self.action = nil
         self.actionWithValue = callback

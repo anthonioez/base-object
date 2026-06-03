@@ -1,4 +1,4 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 5.5
 // version: 1.0
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
@@ -18,8 +18,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "BaseObject"
+            name: "BaseObject",
+            path: "Sources"
         )
     ],
-    swiftLanguageModes: [.v5]
+    swiftLanguageVersions: [.v5]
 )

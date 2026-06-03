@@ -7,14 +7,14 @@
 
 import Foundation
 
-public class BaseObjectListener: NSObject {
+open class BaseObjectListener: NSObject {
 
     private let queue = DispatchQueue(label: "base-object-listener")
 
     private var listeners = [BaseObjectListenerAction]()
 
     @discardableResult
-    func addListener(_ action: @escaping () -> (), ui: Bool = false) -> String {
+    public func addListener(_ action: @escaping () -> (), ui: Bool = false) -> String {
         let listener = BaseObjectListenerAction(callback: action, ui: ui)
         queue.sync {
             listeners.append(listener)
@@ -23,7 +23,7 @@ public class BaseObjectListener: NSObject {
     }
 
     @discardableResult
-    func addListener(_ action: @escaping (Any?) -> (), ui: Bool = false) -> String {
+    public func addListener(_ action: @escaping (Any?) -> (), ui: Bool = false) -> String {
         let listener = BaseObjectListenerAction(callback: action, ui: ui)
         queue.sync {
             listeners.append(listener)
@@ -31,7 +31,7 @@ public class BaseObjectListener: NSObject {
         return listener.uuid
     }
 
-    func removeListener(_ uuid: String?) {
+    public func removeListener(_ uuid: String?) {
         if let uuid = uuid {
             queue.sync {
                 listeners.removeAll(where: { listener in
@@ -41,13 +41,13 @@ public class BaseObjectListener: NSObject {
         }
     }
 
-    func removeListeners() {
+    public func removeListeners() {
         queue.sync {
             listeners.removeAll()
         }
     }
 
-    func notifyListeners(_ value: Any? = nil) {
+    public func notifyListeners(_ value: Any? = nil) {
         let list = Array(listeners)
         list.forEach { listener in
             if listener.ui {
